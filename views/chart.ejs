@@ -1,0 +1,28 @@
+<canvas id="myChart"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  const data = "<% pricess %>";
+
+  const labels = data.map(item => {
+    const date = new Date(item[0]);
+    return date.toLocaleDateString();
+  });
+
+  const prices = data.map(item => item[1]);
+
+  const ctx = document.getElementById("myChart");
+
+  new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [{
+        label: "Bitcoin Price",
+        data: prices,
+        borderWidth: 2
+      }]
+    }
+  });
+</script>
