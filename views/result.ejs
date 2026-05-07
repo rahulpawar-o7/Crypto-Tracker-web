@@ -1,7 +1,12 @@
+<link rel="stylesheet" href="/styles/styles.css">
+
+<div class="container result-card">
 <h1><%= data.name %></h1>
 
-<img src="<%= data.image.large %>" width="100">
+<img src="<%= data.image.large %>" width="100" class="result-card">
 
-<p>Price: $<%= data.market_data.current_price.usd %></p>
+<p class="price">Price: $<%= data.market_data.current_price.usd %></p>
 
-<p>24h Change: <%= data.market_data.price_change_percentage_24h %>%</p>
+<p class="change">24h Change: <%= data.market_data.price_change_percentage_24h %>%</p>
+
+</div>
