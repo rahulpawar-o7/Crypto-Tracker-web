@@ -1,28 +1,43 @@
-<canvas id="myChart"></canvas>
+<!-- <!DOCTYPE html> -->
+<!-- <html lang="en"> -->
+<head>
+  <meta charset="UTF-8">
+  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Crypto Chart</title>
 
-<script>
-  const data = "<% pricess %>";
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
 
-  const labels = data.map(item => {
-    const date = new Date(item[0]);
-    return date.toLocaleDateString();
-  });
+  <canvas id="myChart"></canvas>
 
-  const prices = data.map(item => item[1]);
+  <script>
 
-  const ctx = document.getElementById("myChart");
+    const data = <%- pricess %>;
 
-  new Chart(ctx, {
-    type: "line",
-    data: {
-      labels: labels,
-      datasets: [{
-        label: "Bitcoin Price",
-        data: prices,
-        borderWidth: 2
-      }]
-    }
-  });
-</script>
+    const labels = data.map(item => {
+      const date = new Date(item[0]);
+      return date.toLocaleDateString();
+    });
+
+    const pricesData = data.map(item => item[1]);
+
+    const ctx = document.getElementById("myChart");
+
+    new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: labels,
+        datasets: [{
+          label: "Bitcoin Price",
+          data: pricesData,
+          borderWidth: 2
+        }]
+      }
+    });
+
+  </script>
+
+</body>
+</html>

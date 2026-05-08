@@ -51,7 +51,7 @@ app.get("/chart", async (req, res) => {
 
     const prices = response.data.prices;
 
-    res.render("chart", { pricess:JSON.stringify(prices) });
+    res.render("chart", { pricess :JSON.stringify(prices) });
 
   } catch (error) {
     console.log(error.message);
